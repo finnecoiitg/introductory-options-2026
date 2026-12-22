@@ -2,8 +2,7 @@
    COURSE DATA - edit this file only to run the course each year.
    --------------------------------------------------------------------------
    startDate     : when Day 1 unlocks. Day N unlocks (N-1) days later, same time.
-   Preview tricks: add ?preview=all to the URL to see every day unlocked,
-                   or ?asof=2027-01-09 to see the site as it looks on that date.
+   Preview       : on your own copy, set startDate to an earlier date. Do not publish that.
    Resource kinds: "read" | "video" | "notebook" | "form" | "quiz"
    A link set to "" shows as "drops soon" instead of a broken link.
    ========================================================================== */

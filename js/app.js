@@ -7,23 +7,30 @@
   const safeUrl = (u) => (/^(https:|mailto:)/i.test(u || "") ? u : "");
 
   /* ---------- time & unlocking ---------- */
-  const params = new URLSearchParams(location.search);
+  /* The time comes from the web server (the Date header it sends), not from the
+     visitor's device, so changing the device clock does not open a day early.
+     If the server cannot be asked, the device clock is used so the course still opens. */
   const DAY = 864e5;
   const start = new Date(C.startDate).getTime();
-  let now = Date.now();
-  if (params.get("asof")) {
-    const [y, m, d] = params.get("asof").split("-").map(Number);
-    const a = new Date(C.startDate); a.setFullYear(y, m - 1, d);
-    now = a.getTime() + 60e3;
-  }
-  const previewAll = window.PREVIEW_ALL === true || params.get("preview") === "all";
-  const elapsed = Math.floor((now - start) / DAY) + 1;
-  const current = previewAll ? 14 : Math.max(0, Math.min(14, elapsed));
+  let serverTime = null, serverMark = 0;   // server time, and performance.now() when it arrived
+  let known = false;                       // false until the first answer (or failure)
+  let current = 0;                         // number of the latest open day; 0 = none
+  const now = () => serverTime === null ? Date.now() : serverTime + performance.now() - serverMark;
+  const dayNow = () => Math.max(0, Math.min(14, Math.floor((now() - start) / DAY) + 1));
   const isOpen = (n) => n <= current;
-  /* week 2 topic names stay blacked out until Day 8 opens (real date; ?reveal=all shows them) */
-  const realCurrent = Math.max(0, Math.min(14, elapsed));
+  async function askServer() {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 4000);
+    try {
+      const res = await fetch(`js/data.js?time=${Math.random().toString(36).slice(2)}`, { method: "HEAD", cache: "no-store", signal: stop.signal });
+      const t = Date.parse(res.headers.get("date"));
+      if (Number.isNaN(t)) return false;
+      serverTime = t; serverMark = performance.now();
+      return true;
+    } catch { return false; } finally { clearTimeout(timer); }
+  }
+  /* week 2 topic names stay blacked out until Day 8 opens */
   const VEIL_WEEK = 2, VEIL_DAY = C.days.find((d) => d.week === VEIL_WEEK)?.day || 99;
-  const veiled = (d) => d && !d.checkpoint && d.week === VEIL_WEEK && realCurrent < VEIL_DAY && params.get("reveal") !== "all";
+  const veiled = (d) => d && !d.checkpoint && d.week === VEIL_WEEK && current < VEIL_DAY;
   const bars = (t) => `<span class="redact" aria-hidden="true">${"x".repeat(Math.max(8, Math.min(26, (t || "").length)))}</span>`;
   const titleOf = (d) => veiled(d) ? bars(d.title) : esc(d.title);
   const plainTitle = (d) => veiled(d) ? "Topic hidden until " + fmtLate(unlockAt(VEIL_DAY)) : d.title;
@@ -43,20 +50,24 @@
   if (safeUrl(C.registration)) { const b = $("#regBtn"); b.href = C.registration; b.hidden = false; }
   if (safeUrl(C.whatsapp)) { const w = $("#waLink"); w.href = C.whatsapp; w.hidden = false; }
 
-  const tick = () => { $("#clock").textContent = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) + " IST"; };
-  tick(); setInterval(tick, 1000);
+  const showClock = () => { if (known) $("#clock").textContent = new Date(now()).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) + " IST"; };
 
   // status chip
-  let status, next = "";
-  if (current === 0) { status = `STARTS ${fmt(unlockAt(1)).toUpperCase()}`; next = `Day 1 opens on ${fmt(unlockAt(1))} at ${C.releaseLabel}.`; }
-  else if (current >= 14) status = previewAll ? "PREVIEW: ALL DAYS" : "ALL 14 DAYS OPEN";
-  else { status = `DAY ${pad(current)}/14 OPEN`; next = `Day ${current + 1} opens on ${fmt(unlockAt(current + 1))} at ${C.releaseLabel}.`; }
-  $("#status").textContent = status;
-  $("#nextUnlock").textContent = next;
+  function drawStatus() {
+    let status, next = "";
+    if (!known) status = "DAY --/14";
+    else if (current === 0) { status = `STARTS ${fmt(unlockAt(1)).toUpperCase()}`; next = `Day 1 opens on ${fmt(unlockAt(1))} at ${C.releaseLabel}.`; }
+    else if (current >= 14) status = "ALL 14 DAYS OPEN";
+    else { status = `DAY ${pad(current)}/14 OPEN`; next = `Day ${current + 1} opens on ${fmt(unlockAt(current + 1))} at ${C.releaseLabel}.`; }
+    $("#status").textContent = status;
+    $("#nextUnlock").textContent = next;
+  }
 
   /* ---------- ticker: the course topics, styled like a market tape ---------- */
-  const items = C.days.map((d, i) => `<span><b>D${pad(d.day)}</b>${veiled(d) ? bars(d.title) : esc(d.title.toUpperCase())} <i class="${i % 3 === 2 ? "d" : "u"}">${i % 3 === 2 ? "▼" : "▲"}</i></span>`).join("");
-  $("#ticker").innerHTML = items + items;
+  function drawTicker() {
+    const items = C.days.map((d, i) => `<span><b>D${pad(d.day)}</b>${veiled(d) ? bars(d.title) : esc(d.title.toUpperCase())} <i class="${i % 3 === 2 ? "d" : "u"}">${i % 3 === 2 ? "▼" : "▲"}</i></span>`).join("");
+    $("#ticker").innerHTML = items + items;
+  }
 
   /* ---------- progress squares ---------- */
   const sq = $("#squares");
@@ -68,17 +79,17 @@
       const n = +el.dataset.day;
       el.classList.toggle("done", read.has(n));
       if (isOpen(n) && n !== current) el.querySelector(".d-tag").innerHTML = read.has(n) ? "Done" : `${icon("unlock")}Open`;
-      if (isOpen(n) && n === current && !previewAll) el.querySelector(".d-tag").textContent = read.has(n) ? "Done" : "Today";
+      if (isOpen(n) && n === current) el.querySelector(".d-tag").textContent = read.has(n) ? "Done" : "Today";
     });
   }
 
   /* ---------- schedule ---------- */
   const count = (d, k) => d.tasks.reduce((a, t) => a + t.links.filter((l) => l.kind === k).length, 0);
-  $("#weeks").innerHTML = C.weeks.map((w) => `
+  const drawWeeks = () => { $("#weeks").innerHTML = C.weeks.map((w) => `
     <div class="week">
       <div class="week-label"><b>${esc(w.label.toUpperCase())}</b><span>${esc(w.title)}</span><em>${esc(w.blurb)}</em></div>
       <div class="days">${C.days.filter((d) => d.week === w.id).map((d) => {
-        const open = isOpen(d.day), today = d.day === current && !previewAll, date = unlockAt(d.day);
+        const open = isOpen(d.day), today = d.day === current, date = unlockAt(d.day);
         const tag = !open ? `${icon("lock")}Locked` : today ? "Today" : `${icon("unlock")}Open`;
         const meta = d.checkpoint
           ? `<span>${icon("notes")}Notebook</span><span>${icon("checkbox")}Quiz</span>`
@@ -91,7 +102,7 @@
             <div class="d-meta">${meta}</div>
           </button>`;
       }).join("")}</div>
-    </div>`).join("");
+    </div>`).join(""); };
 
   /* ---------- day panel ---------- */
   const panel = $("#panel");
@@ -131,7 +142,7 @@
   panel.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search + "#schedule"));
 
   /* ---------- checkpoints ---------- */
-  $("#cps").innerHTML = C.days.filter((d) => d.checkpoint).map((d, i) => {
+  const drawCheckpoints = () => { $("#cps").innerHTML = C.days.filter((d) => d.checkpoint).map((d, i) => {
     const open = isOpen(d.day);
     const links = d.tasks.flatMap((t) => t.links.map((l) => ({ ...l, label: `${t.title}: ${l.label}` })));
     return `<article class="cp ${open ? "" : "locked"}">
@@ -146,7 +157,7 @@
                  : `<span>${icon(open ? kindIcon[l.kind] : "lock")}${esc(l.label)}<span class="tail">${open ? "Coming soon" : "Locked"}</span></span>`;
       }).join("")}</div>
     </article>`;
-  }).join("");
+  }).join(""); };
 
   /* ---------- faq & contact ---------- */
   $("#faqList").innerHTML = C.faq.map((f, i) =>
@@ -155,9 +166,31 @@
   $("#socials").innerHTML = C.socials.map((s) =>
     `<a href="${esc(safeUrl(s.url))}" ${s.url.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'}>${icon(socialIcon[s.icon] || s.icon)}<span>${esc(s.label)}</span>${icon("arrow-right")}</a>`).join("");
 
-  refresh();
-  const m = location.hash.match(/^#day-(\d+)$/);
-  if (m) openDay(+m[1]);
+  /* ---------- draw, and draw again whenever a new day opens ---------- */
+  function draw() { drawStatus(); drawTicker(); drawWeeks(); drawCheckpoints(); refresh(); showClock(); }
+  function update() {
+    const n = dayNow();
+    if (n === current) return showClock();
+    current = n;
+    const shown = panel.open && +$("#panelBody .mark").dataset.day;
+    if (shown && !isOpen(shown)) panel.close();
+    draw();
+  }
+  draw();   // everything stays locked until the time is known
+  (async function () {
+    let ok = await askServer();
+    known = true; current = dayNow(); draw();
+    const m = location.hash.match(/^#day-(\d+)$/);
+    if (m) openDay(+m[1]);
+    setInterval(update, 1000);
+    // the server could not be asked: keep trying, and correct the page once it answers
+    for (let wait = 5; !ok; wait = Math.min(wait * 2, 300)) {
+      await new Promise((r) => setTimeout(r, wait * 1000));
+      ok = await askServer();
+    }
+  })();
+  // timers can pause while a phone or laptop sleeps, so check the time again on return
+  document.addEventListener("visibilitychange", () => { if (known && !document.hidden) askServer().then(update); });
 })();
 
 /* measure header and ticker so the hero fills exactly one screen */

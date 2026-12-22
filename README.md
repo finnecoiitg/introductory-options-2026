@@ -12,8 +12,12 @@ All course content is in `js/data.js`:
 - Checkpoint notebook, submission and quiz links are marked TODO.
 
 ## Preview
-- `index.html?preview=all` opens every day.
-- `index.html?asof=2027-01-09` shows the site as it will look on that date.
+To see later days, change `startDate` in your own copy to an earlier date and open the page. Do not publish that change.
+
+## How days open
+The page reads the time from the web server (the `Date` header), so changing the clock on a phone or laptop does not open a day early. A new day opens by itself on a page that is already open. If the server's time cannot be read, the page uses the device clock.
+
+This hides later days on the page only. Their titles and links can still be read in `js/data.js`, so add quiz and form links when you are happy for people to see them.
 
 ## Open-source sources
 - Fonts (SIL OFL, via Fontsource): Apfel Grotezk, Ronzino, Necto Mono (Collletttivo); Departure Mono (Helena Zhang).
