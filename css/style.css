@@ -374,6 +374,12 @@ h1 { font-family: var(--f-head); font-weight: 700; font-size: clamp(52px, 6.6vw,
 .cp.locked .cp-lock { background: var(--paper-2); color: var(--ink); }
 .cp:not(.locked) .cp-lock { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
 .cp.locked::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(135deg, transparent 0 11px, rgba(247,237,218,.07) 11px 12px); }
+/* narrow cards: stack the date and lock labels so they clear the large number */
+.cp { container-type: inline-size; }
+@container (max-width: 530px) {
+  .cp-num { font-size: 76px; right: 22px; top: 22px; }
+  .cp-head { flex-direction: column; align-items: flex-start; margin-right: 104px; min-height: 72px; }
+}
 .d-tag svg { width: 11px; height: 11px; vertical-align: -1px; margin-right: 3px; }
 
 /* binomial tree */
