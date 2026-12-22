@@ -131,22 +131,9 @@
     onPress(tile, () => { i = (i + 1) % S.length; draw(); });
     draw();
   })();
-  /* 8. Time decay: move across to change days to expiry (Day 9, theta) */
+  /* 8. Hackathon: click to switch between ₹1L and the full amount */
   (function () {
-    const tile = $("#tTheta"), svg = $("#pie");
-    function draw(days) {
-      const f = Math.sqrt(days / 14), a = f * 2 * Math.PI, cx = 100, cy = 108, r = 62;
-      const x = cx + r * Math.sin(a), y = cy - r * Math.cos(a), large = a > Math.PI ? 1 : 0;
-      let ticks = "";
-      for (let k = 0; k < 14; k++) { const t = k / 14 * 2 * Math.PI; ticks += `<rect x="${cx + (r + 12) * Math.sin(t) - 3}" y="${cy - (r + 12) * Math.cos(t) - 3}" width="6" height="6" class="${k < days ? "on" : ""}"/>`; }
-      const wedge = days >= 14 ? `<circle cx="${cx}" cy="${cy}" r="${r}" class="p-fill"/>`
-        : days <= 0 ? "" : `<path class="p-fill" d="M${cx} ${cy} L${cx} ${cy - r} A${r} ${r} 0 ${large} 1 ${x} ${y} Z"/>`;
-      svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" class="p-bg"/>${wedge}<g class="p-ticks">${ticks}</g>`;
-      $("#thetaText").textContent = `${days} days left  Time value ${Math.round(f * 100)}%`;
-    }
-    onMove(tile, (e) => draw(Math.round((1 - relX(e, tile)) * 14)));
-    tile.addEventListener("pointerleave", () => draw(14));
-    draw(14);
-    $("#thetaText").textContent = "14 days left";
+    const tile = $("#tTheta"), amt = $("#hkAmt"); let full = false;
+    onPress(tile, () => { full = !full; amt.textContent = full ? "₹1,00,000" : "₹1L"; tile.classList.toggle("is-full", full); });
   })();
 })();
