@@ -76,7 +76,7 @@
   const count = (d, k) => d.tasks.reduce((a, t) => a + t.links.filter((l) => l.kind === k).length, 0);
   $("#weeks").innerHTML = C.weeks.map((w) => `
     <div class="week">
-      <div class="week-label"><b>${esc(w.label.toUpperCase())}</b>${w.id === VEIL_WEEK && veiled({ week: w.id }) ? `<span>${bars(w.title)}</span><em class="veil-note">Topics unveil on ${fmtLate(unlockAt(VEIL_DAY))} at ${esc(C.releaseLabel)}</em>` : `<span>${esc(w.title)}</span><em>${esc(w.blurb)}</em>`}</div>
+      <div class="week-label"><b>${esc(w.label.toUpperCase())}</b><span>${esc(w.title)}</span><em>${esc(w.blurb)}</em></div>
       <div class="days">${C.days.filter((d) => d.week === w.id).map((d) => {
         const open = isOpen(d.day), today = d.day === current && !previewAll, date = unlockAt(d.day);
         const tag = !open ? `${icon("lock")}Locked` : today ? "Today" : `${icon("unlock")}Open`;
