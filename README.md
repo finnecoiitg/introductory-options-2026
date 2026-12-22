@@ -2,6 +2,8 @@
 
 Static site (HTML/CSS/JS, no build step). Works on GitHub Pages.
 
+Live site: https://finnecoiitg.github.io/introductory-options-2026/
+
 ## Editing
 All course content is in `js/data.js`:
 - `startDate`: when Day 1 opens (IST). Day N opens N-1 days later at the same time.
