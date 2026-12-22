@@ -73,29 +73,6 @@
     $("#chainText").textContent = "Click a strike to set the price";
   })();
 
-  /* 4. Delta gauge: move across the tile to change the stock price (Day 8) */
-  (function () {
-    const tile = $("#tDelta"), g = $("#gauge");
-    const cx = 100, cy = 130, R = 78;
-    const pt = (a, r) => [cx + r * Math.cos(Math.PI - a * Math.PI), cy - r * Math.sin(Math.PI - a * Math.PI)];
-    function draw(S) {
-      const d = bs(S, 100, .25, .25).delta;
-      const [ex, ey] = pt(d, R), [nx, ny] = pt(d, R - 16);
-      let ticks = "";
-      for (let i = 0; i <= 10; i++) { const [a, b] = pt(i / 10, R + 4), [c, e] = pt(i / 10, R + (i % 5 ? 12 : 18)); ticks += `<line x1="${a}" y1="${b}" x2="${c}" y2="${e}"/>`; }
-      g.innerHTML = `<path class="g-bg" d="M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy} Z"/>
-        <path class="g-fill" d="M${cx} ${cy} L${cx - R} ${cy} A${R} ${R} 0 0 1 ${ex} ${ey} Z"/>
-        <g class="g-ticks">${ticks}</g>
-        <line class="g-needle" x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}"/>
-        <rect class="g-hub" x="${cx - 6}" y="${cy - 6}" width="12" height="12"/>
-        <text x="${cx - R}" y="${cy + 20}" text-anchor="middle">0</text><text x="${cx + R}" y="${cy + 20}" text-anchor="middle">1</text>`;
-      $("#deltaText").textContent = `Price ${S}  Delta ${d.toFixed(2)}`;
-    }
-    onMove(tile, (e) => draw(Math.round(80 + relX(e, tile) * 40)));
-    tile.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { tile._s = clamp((tile._s || 100) + (e.key === "ArrowRight" ? 2 : -2), 80, 120); draw(tile._s); } });
-    draw(100);
-  })();
-
   /* 6. Course day: click to step through the 14 topics */
   (function () {
     const tile = $("#tDay"); let i = 0;
