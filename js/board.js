@@ -131,9 +131,4 @@
     onPress(tile, () => { i = (i + 1) % S.length; draw(); });
     draw();
   })();
-  /* 8. Hackathon: click to switch between ₹1L and the full amount */
-  (function () {
-    const tile = $("#tTheta"), amt = $("#hkAmt"); let full = false;
-    onPress(tile, () => { full = !full; amt.textContent = full ? "₹1,00,000" : "₹1L"; tile.classList.toggle("is-full", full); });
-  })();
 })();
