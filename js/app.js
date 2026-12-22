@@ -20,6 +20,15 @@
   const elapsed = Math.floor((now - start) / DAY) + 1;
   const current = previewAll ? 14 : Math.max(0, Math.min(14, elapsed));
   const isOpen = (n) => n <= current;
+  /* week 2 topic names stay blacked out until Day 8 opens (real date; ?reveal=all shows them) */
+  const realCurrent = Math.max(0, Math.min(14, elapsed));
+  const VEIL_WEEK = 2, VEIL_DAY = C.days.find((d) => d.week === VEIL_WEEK)?.day || 99;
+  const veiled = (d) => d && !d.checkpoint && d.week === VEIL_WEEK && realCurrent < VEIL_DAY && params.get("reveal") !== "all";
+  const bars = (t) => `<span class="redact" aria-hidden="true">${"x".repeat(Math.max(8, Math.min(26, (t || "").length)))}</span>`;
+  const titleOf = (d) => veiled(d) ? bars(d.title) : esc(d.title);
+  const plainTitle = (d) => veiled(d) ? "Topic hidden until " + fmtLate(unlockAt(VEIL_DAY)) : d.title;
+  function fmtLate(x) { return x.toLocaleDateString("en-IN", { day: "2-digit", month: "short", timeZone: "Asia/Kolkata" }); }
+  window.IOPT_VEIL = { veiled, plainTitle, unveil: () => fmtLate(unlockAt(VEIL_DAY)) };
   const unlockAt = (n) => new Date(start + (n - 1) * DAY);
   const fmt = (d) => d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", timeZone: "Asia/Kolkata" });
   const weekday = (d) => d.toLocaleDateString("en-IN", { weekday: "short", timeZone: "Asia/Kolkata" });
@@ -46,7 +55,7 @@
   $("#nextUnlock").textContent = next;
 
   /* ---------- ticker: the course topics, styled like a market tape ---------- */
-  const items = C.days.map((d, i) => `<span><b>D${pad(d.day)}</b>${esc(d.title.toUpperCase())} <i class="${i % 3 === 2 ? "d" : "u"}">${i % 3 === 2 ? "▼" : "▲"}</i></span>`).join("");
+  const items = C.days.map((d, i) => `<span><b>D${pad(d.day)}</b>${veiled(d) ? bars(d.title) : esc(d.title.toUpperCase())} <i class="${i % 3 === 2 ? "d" : "u"}">${i % 3 === 2 ? "▼" : "▲"}</i></span>`).join("");
   $("#ticker").innerHTML = items + items;
 
   /* ---------- progress squares ---------- */
@@ -67,7 +76,7 @@
   const count = (d, k) => d.tasks.reduce((a, t) => a + t.links.filter((l) => l.kind === k).length, 0);
   $("#weeks").innerHTML = C.weeks.map((w) => `
     <div class="week">
-      <div class="week-label"><b>${esc(w.label.toUpperCase())}</b><span>${esc(w.title)}</span><em>${esc(w.blurb)}</em></div>
+      <div class="week-label"><b>${esc(w.label.toUpperCase())}</b>${w.id === VEIL_WEEK && veiled({ week: w.id }) ? `<span>${bars(w.title)}</span><em class="veil-note">Topics unveil on ${fmtLate(unlockAt(VEIL_DAY))} at ${esc(C.releaseLabel)}</em>` : `<span>${esc(w.title)}</span><em>${esc(w.blurb)}</em>`}</div>
       <div class="days">${C.days.filter((d) => d.week === w.id).map((d) => {
         const open = isOpen(d.day), today = d.day === current && !previewAll, date = unlockAt(d.day);
         const tag = !open ? `${icon("lock")}Locked` : today ? "Today" : `${icon("unlock")}Open`;
@@ -75,10 +84,10 @@
           ? `<span>${icon("notes")}Notebook</span><span>${icon("checkbox")}Quiz</span>`
           : `<span>${icon("book-open")}${count(d, "read")}</span><span>${icon("play")}${count(d, "video")}</span>`;
         return `<button class="day ${open ? "" : "locked"} ${today ? "today" : ""} ${d.checkpoint ? "checkpoint" : ""}" data-day="${d.day}"
-                  ${open ? "" : 'aria-disabled="true"'} aria-label="Day ${d.day}: ${esc(d.title)}${open ? "" : ", opens " + fmt(date)}">
+                  ${open ? "" : 'aria-disabled="true"'} aria-label="Day ${d.day}: ${esc(plainTitle(d))}${open ? "" : ", opens " + fmt(date)}">
             <div class="d-top"><span class="d-num">${pad(d.day)}</span><span class="d-tag">${tag}</span></div>
             <span class="d-date">${weekday(date)} ${fmt(date)}</span>
-            <span class="d-title">${esc(d.title)}</span>
+            <span class="d-title">${veiled(d) ? bars(d.title) + bars("x") : esc(d.title)}</span>
             <div class="d-meta">${meta}</div>
           </button>`;
       }).join("")}</div>
@@ -95,7 +104,7 @@
     $("#panelNum").textContent = `DAY ${pad(n)} / 14`;
     $("#panelBody").innerHTML = `
       <p class="p-week mono">${esc(w.label)}: ${esc(w.title)}</p>
-      <h3 class="p-title" id="panelTitle">${esc(d.title)}</h3>
+      <h3 class="p-title" id="panelTitle">${titleOf(d)}</h3>
       ${d.note ? `<p class="p-note">${esc(d.note)}</p>` : ""}
       ${d.tasks.map((t, i) => `
         <div class="task">
@@ -129,8 +138,8 @@
       <span class="cp-num">${pad(i + 1)}</span>
       <div class="cp-head"><span class="cp-when mono">${open ? "Opened" : "Opens"} ${fmt(unlockAt(d.day))}, ${esc(C.releaseLabel)}, Day ${d.day}</span>
       <span class="cp-lock">${icon(open ? "unlock" : "lock")}${open ? "Unlocked" : "Locked"}</span></div>
-      <h3>${esc(d.title)}</h3>
-      <p>${esc(d.note || "")}</p>
+      <h3>${titleOf(d)}</h3>
+      <p>${veiled(d) ? "" : esc(d.note || "")}</p>
       <div class="cp-links">${links.map((l) => {
         const u = open && safeUrl(l.url);
         return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${icon(kindIcon[l.kind])}${esc(l.label)}<span class="tail">${kindLabel[l.kind]}</span></a>`

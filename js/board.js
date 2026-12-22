@@ -88,7 +88,7 @@
       i = i % 14 + 1;
       const d = C.days[i - 1];
       $("#dayBig").textContent = pad(i);
-      $("#dayText").textContent = d.title;
+      $("#dayText").textContent = window.IOPT_VEIL ? window.IOPT_VEIL.plainTitle(d) : d.title;
       tile.classList.toggle("is-cp", !!d.checkpoint);
     });
   })();
