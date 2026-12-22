@@ -58,21 +58,6 @@
     });
   })();
 
-  /* 3. Option chain: click a strike to move the stock price there (Day 3, moneyness) */
-  (function () {
-    const t = $("#chainTable"), strikes = [90, 95, 100, 105, 110]; let S = 100;
-    function draw() {
-      t.innerHTML = `<tr><th>Call</th><th>Strike</th><th>Put</th></tr>` + strikes.map((K) => {
-        const p = bs(S, K, .22, .08);
-        return `<tr data-k="${K}" class="${K === S ? "atm" : ""}"><td class="${K < S ? "itm" : ""}">${p.call.toFixed(1)}</td><td>${K}</td><td class="${K > S ? "itm" : ""}">${p.put.toFixed(1)}</td></tr>`;
-      }).join("");
-      $("#chainText").textContent = `Price ${S}: shaded = in the money`;
-    }
-    t.addEventListener("click", (e) => { const r = e.target.closest("tr[data-k]"); if (r) { S = +r.dataset.k; draw(); } });
-    draw();
-    $("#chainText").textContent = "Click a strike to set the price";
-  })();
-
   /* 4. Delta gauge: move across the tile to change the stock price (Day 8) */
   (function () {
     const tile = $("#tDelta"), g = $("#gauge");
@@ -103,7 +88,7 @@
       i = i % 14 + 1;
       const d = C.days[i - 1];
       $("#dayBig").textContent = pad(i);
-      $("#dayText").textContent = d.title;
+      $("#dayText").textContent = window.IOPT_VEIL ? window.IOPT_VEIL.plainTitle(d) : d.title;
       tile.classList.toggle("is-cp", !!d.checkpoint);
     });
   })();
@@ -130,23 +115,5 @@
     }
     onPress(tile, () => { i = (i + 1) % S.length; draw(); });
     draw();
-  })();
-  /* 8. Time decay: move across to change days to expiry (Day 9, theta) */
-  (function () {
-    const tile = $("#tTheta"), svg = $("#pie");
-    function draw(days) {
-      const f = Math.sqrt(days / 14), a = f * 2 * Math.PI, cx = 100, cy = 108, r = 62;
-      const x = cx + r * Math.sin(a), y = cy - r * Math.cos(a), large = a > Math.PI ? 1 : 0;
-      let ticks = "";
-      for (let k = 0; k < 14; k++) { const t = k / 14 * 2 * Math.PI; ticks += `<rect x="${cx + (r + 12) * Math.sin(t) - 3}" y="${cy - (r + 12) * Math.cos(t) - 3}" width="6" height="6" class="${k < days ? "on" : ""}"/>`; }
-      const wedge = days >= 14 ? `<circle cx="${cx}" cy="${cy}" r="${r}" class="p-fill"/>`
-        : days <= 0 ? "" : `<path class="p-fill" d="M${cx} ${cy} L${cx} ${cy - r} A${r} ${r} 0 ${large} 1 ${x} ${y} Z"/>`;
-      svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" class="p-bg"/>${wedge}<g class="p-ticks">${ticks}</g>`;
-      $("#thetaText").textContent = `${days} days left  Time value ${Math.round(f * 100)}%`;
-    }
-    onMove(tile, (e) => draw(Math.round((1 - relX(e, tile)) * 14)));
-    tile.addEventListener("pointerleave", () => draw(14));
-    draw(14);
-    $("#thetaText").textContent = "14 days left";
   })();
 })();

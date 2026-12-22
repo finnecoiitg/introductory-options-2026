@@ -17,7 +17,7 @@
   <header class="top">
     <div class="top-strip mono">
       <span>FINANCE &amp; ECONOMICS CLUB, IIT GUWAHATI</span>
-      <span id="clock">—</span>
+      <span id="clock">-</span>
       <span>EDITION 2026</span>
     </div>
     <div class="top-bar">
@@ -67,10 +67,10 @@
           <span class="ro mono" id="sideText">The right to buy</span>
           <span class="hint mono">Click: switch</span>
         </div>
-        <div class="tile t-paper chain" id="tChain">
-          <span class="tl mono">Option chain</span>
-          <table class="mono" id="chainTable"></table>
-          <span class="ro mono" id="chainText">Click a strike to set the price</span>
+        <div class="tile t-paper" id="tPayoff" tabindex="0" role="button" aria-label="Payoff diagram. Click to change strategy.">
+          <span class="tl mono" id="payLabel">Payoff: long call</span>
+          <svg class="payoff" viewBox="0 0 200 160" id="payoff"></svg>
+          <span class="hint mono">Click: next strategy</span>
         </div>
         <div class="tile t-orange" id="tDelta" tabindex="0" aria-label="Delta gauge. Move across the tile to change the stock price.">
           <span class="tl mono">Delta</span>
@@ -88,7 +88,7 @@
               <span class="tk-bars"><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:1px"></i><i style="width:2px"></i></span>
             </div>
           </div>
-          <span class="ro mono">Free for everyone. No fee at any step.</span>
+          <span class="ro mono">Free for everyone</span>
         </div>
         <div class="tile t-ink" id="tDay" tabindex="0" role="button" aria-label="Course day. Click to see each day's topic.">
           <span class="tl mono">Course day</span>
@@ -96,16 +96,36 @@
           <span class="ro mono day-ro" id="dayText">14 days, one topic a day</span>
           <span class="hint mono">Click: next day</span>
         </div>
-        <div class="tile t-paper" id="tPayoff" tabindex="0" role="button" aria-label="Payoff diagram. Click to change strategy.">
-          <span class="tl mono" id="payLabel">Payoff: long call</span>
-          <svg class="payoff" viewBox="0 0 200 160" id="payoff"></svg>
-          <span class="hint mono">Click: next strategy</span>
-        </div>
-        <div class="tile t-rust" id="tTheta" tabindex="0" aria-label="Time decay. Move across the tile to change days to expiry.">
-          <span class="tl mono">Time decay</span>
-          <svg class="pie" viewBox="0 0 200 200" id="pie"></svg>
-          <span class="ro mono" id="thetaText">14 days left</span>
-          <span class="hint mono">Move: days to expiry</span>
+        <div class="tile t-rust hack" id="tTheta">
+          <span class="tl mono">Hackathon</span>
+          <div class="cheque">
+            <div class="cq-stub">
+              <span class="cq-stub-t mono">Counterfoil</span>
+              <span class="cq-stub-l mono">To</span><span class="cq-stub-v">Winners</span>
+              <span class="cq-stub-l mono">For</span><span class="cq-stub-v">Hackathon</span>
+              <span class="cq-stub-l mono">Worth</span><span class="cq-stub-v pix">₹1L</span>
+            </div>
+            <div class="cq-body">
+              <div class="cq-top">
+                <span class="cq-bank">Finance and Economics Club<small class="mono">IIT Guwahati</small></span>
+                <span class="cq-date mono"><i>Date</i><b>After Day 14</b></span>
+              </div>
+              <div class="cq-line mono"><i>Pay</i><b class="cq-hand">Introductory Options Hackathon winners</b></div>
+              <div class="cq-line mono"><i>For</i><b class="cq-hand">Prizes worth one lakh rupees only</b></div>
+              <div class="cq-mid">
+                <span class="cq-amt pix">₹1,00,000</span>
+                <svg class="cq-seal" viewBox="0 0 120 120" aria-label="Finance and Economics Club seal">
+                  <defs><path id="sealRing" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+                  <circle cx="60" cy="60" r="56" class="s-o"/><circle cx="60" cy="60" r="34" class="s-i"/>
+                  <text class="s-t"><textPath href="#sealRing" startOffset="0">FINANCE AND ECONOMICS CLUB ✦ IIT GUWAHATI ✦</textPath></text>
+                  <text x="60" y="58" class="s-c" text-anchor="middle">FEC</text>
+                  <text x="60" y="74" class="s-s" text-anchor="middle">2026</text>
+                </svg>
+              </div>
+              <div class="cq-micr pix">⑈ 000014 ⑈ 2026 ⑆ INTRO ⑆ OPTIONS ⑈</div>
+            </div>
+          </div>
+          <span class="ro mono">Introductory Options Hackathon at the end of the course</span>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COURSE DATA — edit this file only to run the course each year.
+   COURSE DATA - edit this file only to run the course each year.
    --------------------------------------------------------------------------
    startDate     : when Day 1 unlocks. Day N unlocks (N-1) days later, same time.
    Preview tricks: add ?preview=all to the URL to see every day unlocked,
@@ -24,15 +24,15 @@ window.COURSE = {
       day: 1, week: 1, title: "Introduction to derivatives",
       tasks: [
         { title: "What are Derivatives?", links: [
-          { kind: "read",  label: "Derivatives 101 — Investopedia", url: "https://www.investopedia.com/articles/optioninvestor/10/derivatives-101.asp" },
+          { kind: "read",  label: "Derivatives 101 - Investopedia", url: "https://www.investopedia.com/articles/optioninvestor/10/derivatives-101.asp" },
           { kind: "video", label: "Derivatives explained", url: "https://www.youtube.com/watch?v=Wjlw7ZpZVK4" } ] },
         { title: "Mechanics of Forwards and Futures", links: [
-          { kind: "read",  label: "Background — Forwards Market (Varsity)", url: "https://zerodha.com/varsity/chapter/background-forwards-market/" },
+          { kind: "read",  label: "Background - Forwards Market (Varsity)", url: "https://zerodha.com/varsity/chapter/background-forwards-market/" },
           { kind: "read",  label: "Introducing the Futures Contract (Varsity)", url: "https://zerodha.com/varsity/chapter/introducing-futures-contract/" },
           { kind: "video", label: "Forward contract introduction", url: "https://www.youtube.com/watch?v=H9UEZdAnnt8" },
           { kind: "video", label: "Futures introduction", url: "https://www.youtube.com/watch?v=3g6P0lRXotI" } ] },
         { title: "A brief introduction to Swaps", links: [
-          { kind: "read",  label: "An introduction to swaps — Investopedia", url: "https://www.investopedia.com/articles/optioninvestor/07/swaps.asp" },
+          { kind: "read",  label: "An introduction to swaps - Investopedia", url: "https://www.investopedia.com/articles/optioninvestor/07/swaps.asp" },
           { kind: "video", label: "Swaps explained", url: "https://www.youtube.com/watch?v=PLjyj1FJqig" } ] }
       ]
     },
@@ -40,14 +40,14 @@ window.COURSE = {
       day: 2, week: 1, title: "Options and key terms",
       tasks: [
         { title: "Options and key terminologies", links: [
-          { kind: "read",  label: "What is options trading — Investopedia", url: "https://www.investopedia.com/options-basics-tutorial-4583012" },
+          { kind: "read",  label: "What is options trading - Investopedia", url: "https://www.investopedia.com/options-basics-tutorial-4583012" },
           { kind: "video", label: "Options basics", url: "https://www.youtube.com/watch?v=M86YwBWxygI" },
           { kind: "read",  label: "Basic option jargons (Varsity)", url: "https://zerodha.com/varsity/chapter/basic-option-jargons/" } ] },
         { title: "Types of options", links: [
-          { kind: "read",  label: "Calls and puts — CFI", url: "https://corporatefinanceinstitute.com/resources/derivatives/options-calls-and-puts/" },
+          { kind: "read",  label: "Calls and puts - CFI", url: "https://corporatefinanceinstitute.com/resources/derivatives/options-calls-and-puts/" },
           { kind: "video", label: "Types of options", url: "https://www.youtube.com/watch?v=VJgHkAqohbU" } ] },
         { title: "Mark-to-market payments", links: [
-          { kind: "read",  label: "Mark-to-market — Investopedia", url: "https://www.investopedia.com/terms/m/mark-to-market-losses.asp" },
+          { kind: "read",  label: "Mark-to-market - Investopedia", url: "https://www.investopedia.com/terms/m/mark-to-market-losses.asp" },
           { kind: "video", label: "Mark-to-market explained", url: "https://www.youtube.com/watch?v=eJlIdfSUYtU" } ] }
       ]
     },
@@ -70,13 +70,13 @@ window.COURSE = {
       day: 4, week: 1, title: "American options, exotic options, put-call parity",
       tasks: [
         { title: "Introduction to American options", links: [
-          { kind: "read",  label: "American vs European options — Investopedia", url: "https://www.investopedia.com/articles/optioninvestor/08/american-european-options.asp" },
+          { kind: "read",  label: "American vs European options - Investopedia", url: "https://www.investopedia.com/articles/optioninvestor/08/american-european-options.asp" },
           { kind: "video", label: "American options", url: "https://www.youtube.com/watch?v=nnl3x1wo25g" } ] },
         { title: "Exotic options", links: [
-          { kind: "read",  label: "Exotic options — Investopedia", url: "https://www.investopedia.com/terms/e/exoticoption.asp" } ] },
+          { kind: "read",  label: "Exotic options - Investopedia", url: "https://www.investopedia.com/terms/e/exoticoption.asp" } ] },
         { title: "Put-call parity", links: [
-          { kind: "read",  label: "Put-call parity — CME Group", url: "https://www.cmegroup.com/education/courses/introduction-to-options/put-call-parity.html" },
-          { kind: "read",  label: "Put-call parity — Investopedia", url: "https://www.investopedia.com/terms/p/putcallparity.asp" },
+          { kind: "read",  label: "Put-call parity - CME Group", url: "https://www.cmegroup.com/education/courses/introduction-to-options/put-call-parity.html" },
+          { kind: "read",  label: "Put-call parity - Investopedia", url: "https://www.investopedia.com/terms/p/putcallparity.asp" },
           { kind: "video", label: "Put-call parity explained", url: "https://www.youtube.com/watch?v=SbkvkU7-dEA" } ] }
       ]
     },
@@ -84,10 +84,10 @@ window.COURSE = {
       day: 5, week: 1, title: "Option pricing and the binomial model",
       tasks: [
         { title: "Option pricing models", links: [
-          { kind: "read",  label: "Option pricing theory — Investopedia", url: "https://www.investopedia.com/terms/o/optionpricingtheory.asp" } ] },
+          { kind: "read",  label: "Option pricing theory - Investopedia", url: "https://www.investopedia.com/terms/o/optionpricingtheory.asp" } ] },
         { title: "Binomial option pricing model", links: [
-          { kind: "read",  label: "Binomial option pricing — Investopedia", url: "https://www.investopedia.com/terms/b/binomialoptionpricing.asp" },
-          { kind: "read",  label: "Understanding the binomial model — Magnimetrics", url: "https://magnimetrics.com/understanding-the-binomial-option-pricing-model/" },
+          { kind: "read",  label: "Binomial option pricing - Investopedia", url: "https://www.investopedia.com/terms/b/binomialoptionpricing.asp" },
+          { kind: "read",  label: "Understanding the binomial model - Magnimetrics", url: "https://magnimetrics.com/understanding-the-binomial-option-pricing-model/" },
           { kind: "video", label: "Binomial model walkthrough", url: "https://www.youtube.com/watch?v=7hL_4J5VjRw" } ] }
       ]
     },
@@ -95,15 +95,15 @@ window.COURSE = {
       day: 6, week: 1, title: "The Black-Scholes-Merton model",
       tasks: [
         { title: "The Black-Scholes-Merton model", links: [
-          { kind: "read",  label: "Black-Scholes model — Investopedia", url: "https://www.investopedia.com/terms/b/blackscholes.asp" },
+          { kind: "read",  label: "Black-Scholes model - Investopedia", url: "https://www.investopedia.com/terms/b/blackscholes.asp" },
           { kind: "video", label: "Black-Scholes explained", url: "https://www.youtube.com/watch?v=pr-u4LCFYEY" } ] },
         { title: "Summary of option pricing", links: [
-          { kind: "read",  label: "Option pricing models — CFI", url: "https://corporatefinanceinstitute.com/resources/derivatives/option-pricing-models/" } ] }
+          { kind: "read",  label: "Option pricing models - CFI", url: "https://corporatefinanceinstitute.com/resources/derivatives/option-pricing-models/" } ] }
       ]
     },
     {
       day: 7, week: 1, title: "Checkpoint 01", checkpoint: true,
-      note: "No new reading today. Revisit Days 1–6, then attempt the notebook and quiz.",
+      note: "No new reading today. Revisit Days 1-6, then attempt the notebook and quiz.",
       tasks: [
         { title: "Assignment 01", links: [
           { kind: "notebook", label: "Python notebook (Colab)", url: "" },   // TODO
@@ -115,12 +115,12 @@ window.COURSE = {
     {
       day: 8, week: 2, title: "Delta and Gamma",
       tasks: [
-        { title: "Option Greek — Delta", links: [
+        { title: "Option Greek - Delta", links: [
           { kind: "read",  label: "The Option Greeks: Delta, part 1 (Varsity)", url: "https://zerodha.com/varsity/chapter/the-option-greeks-delta-part-1/" },
           { kind: "read",  label: "Delta, part 2 (Varsity)", url: "https://zerodha.com/varsity/chapter/delta-part-2/" },
           { kind: "read",  label: "Delta, part 3 (Varsity)", url: "https://zerodha.com/varsity/chapter/delta-part-3/" },
           { kind: "video", label: "Delta explained", url: "https://www.youtube.com/watch?v=gZqzEF-Rlnw" } ] },
-        { title: "Option Greek — Gamma", links: [
+        { title: "Option Greek - Gamma", links: [
           { kind: "read",  label: "Gamma, part 1 (Varsity)", url: "https://zerodha.com/varsity/chapter/gamma-part-1/" },
           { kind: "read",  label: "Gamma, part 2 (Varsity)", url: "https://zerodha.com/varsity/chapter/gamma-part-2/" },
           { kind: "video", label: "Gamma explained", url: "https://www.youtube.com/watch?v=-TQThX2TBl0" } ] }
@@ -129,14 +129,14 @@ window.COURSE = {
     {
       day: 9, week: 2, title: "Theta, Vega and volatility",
       tasks: [
-        { title: "Option Greek — Theta", links: [
+        { title: "Option Greek - Theta", links: [
           { kind: "read",  label: "Theta (Varsity)", url: "https://zerodha.com/varsity/chapter/theta/" },
           { kind: "video", label: "Theta explained", url: "https://www.youtube.com/watch?v=6RiHheBV9eM" } ] },
         { title: "Implied volatility", links: [
-          { kind: "read",  label: "Implied volatility — Investopedia", url: "https://www.investopedia.com/terms/i/iv.asp" },
+          { kind: "read",  label: "Implied volatility - Investopedia", url: "https://www.investopedia.com/terms/i/iv.asp" },
           { kind: "video", label: "Implied volatility explained", url: "https://www.youtube.com/watch?v=H-NHZq-skFo" } ] },
-        { title: "Option Greek — Vega", links: [
-          { kind: "read",  label: "Vega — Investopedia", url: "https://www.investopedia.com/terms/v/vega.asp" },
+        { title: "Option Greek - Vega", links: [
+          { kind: "read",  label: "Vega - Investopedia", url: "https://www.investopedia.com/terms/v/vega.asp" },
           { kind: "video", label: "Vega explained", url: "https://www.youtube.com/watch?v=MEVVXTHxS0k" } ] }
       ]
     },
@@ -185,7 +185,7 @@ window.COURSE = {
       day: 13, week: 2, title: "Butterflies and max pain",
       tasks: [
         { title: "Butterfly spread", links: [
-          { kind: "read",  label: "Butterfly spread — Upstox", url: "https://upstox.com/market-talk/butterfly-spread/" },
+          { kind: "read",  label: "Butterfly spread - Upstox", url: "https://upstox.com/market-talk/butterfly-spread/" },
           { kind: "video", label: "Butterfly spread", url: "https://www.youtube.com/watch?v=IoiUt9C_I7U" } ] },
         { title: "Max pain theory", links: [
           { kind: "read",  label: "Max pain & PCR ratio (Varsity)", url: "https://zerodha.com/varsity/chapter/max-pain-pcr-ratio/" },

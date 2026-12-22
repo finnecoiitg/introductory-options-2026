@@ -1,4 +1,4 @@
-# Introductory Options — course site (v2)
+# Introductory Options - course site (v2)
 
 Static site (HTML/CSS/JS, no build step). Works on GitHub Pages.
 
