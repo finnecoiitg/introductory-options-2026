@@ -403,10 +403,6 @@ h1 { font-family: var(--f-head); font-weight: 700; font-size: clamp(52px, 6.6vw,
   .tk-free { font-size: 32px; } .tk-name { font-size: 8px; }
 }
 
-/* payoff on orange */
-.t-orange .payoff .pl { stroke: var(--ink); }
-.t-orange .payoff .axis, .t-orange .payoff .strike { stroke: var(--paper-2); }
-.t-orange .payoff text { fill: var(--paper-2); }
 /* hackathon: two-box prize cheque */
 #tTheta { grid-column: span 2; border-right: 0; }
 .cheque { position: absolute; left: 50%; top: 47%; width: 90%; transform: translate(-50%,-50%) rotate(-3deg); display: flex; background: var(--paper-2); color: var(--ink); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); transition: transform .3s;
@@ -429,17 +425,13 @@ h1 { font-family: var(--f-head); font-weight: 700; font-size: clamp(52px, 6.6vw,
 .cq-hand { flex: 1; font-family: var(--f-body); font-weight: 500; font-style: italic; font-size: 15px; text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--ink); padding-bottom: 1px; color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cq-mid { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 2px; }
 .cq-amt { font-size: 26px; color: var(--green); border: 2px solid var(--ink); padding: 5px 10px; background: var(--paper); white-space: nowrap; }
-.cq-sign { display: flex; flex-direction: column; align-items: center; }
-.cq-sign b { font-family: var(--f-head); font-style: italic; font-size: 22px; color: var(--blue); transform: rotate(-6deg); line-height: 1; }
-.cq-sign small { font-size: 8px; text-transform: uppercase; letter-spacing: .08em; border-top: 1px solid var(--ink); padding-top: 3px; margin-top: 4px; }
 .cq-micr { font-size: 11px; letter-spacing: .08em; opacity: .7; white-space: nowrap; overflow: hidden; }
 .hack { container-type: inline-size; }
 @container (max-width: 440px) {
   .cheque { width: 94%; }
   .cq-stub { display: none; }
   .cq-body { padding: 10px 12px 8px; gap: 8px; }
-  .cq-bank { font-size: 14px; } .cq-hand { font-size: 13px; } .cq-amt { font-size: 20px; } .cq-sign b { font-size: 18px; }
-  .cq-micr { font-size: 9px; }
+  .cq-bank { font-size: 14px; } .cq-hand { font-size: 13px; } .cq-amt { font-size: 20px; }   .cq-micr { font-size: 9px; }
 }
 @media (max-width: 1100px) {
   #tTheta { min-height: 330px; }
@@ -448,3 +440,9 @@ h1 { font-family: var(--f-head); font-weight: 700; font-size: clamp(52px, 6.6vw,
   .cq-body { gap: 7px; padding: 10px 14px 8px; }
   .cq-micr { display: none; }
 }
+.cq-seal { width: 86px; height: auto; flex: none; transform: rotate(-14deg); margin: -10px 4px -6px 0; opacity: .85; mix-blend-mode: multiply; }
+.cq-seal .s-o { fill: none; stroke: var(--blue); stroke-width: 3; }
+.cq-seal .s-i { fill: none; stroke: var(--blue); stroke-width: 1.5; }
+.cq-seal .s-t { font-family: var(--f-mono); font-size: 9.2px; letter-spacing: .06em; fill: var(--blue); }
+.cq-seal .s-c { font-family: var(--f-head); font-weight: 700; font-size: 22px; fill: var(--blue); }
+.cq-seal .s-s { font-family: var(--f-mono); font-size: 9px; fill: var(--blue); }

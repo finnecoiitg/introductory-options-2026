@@ -67,15 +67,16 @@
           <span class="ro mono" id="sideText">The right to buy</span>
           <span class="hint mono">Click: switch</span>
         </div>
-        <div class="tile t-paper chain" id="tChain">
-          <span class="tl mono">Option chain</span>
-          <table class="mono" id="chainTable"></table>
-          <span class="ro mono" id="chainText">Click a strike to set the price</span>
-        </div>
-        <div class="tile t-orange" id="tPayoff" tabindex="0" role="button" aria-label="Payoff diagram. Click to change strategy.">
+        <div class="tile t-paper" id="tPayoff" tabindex="0" role="button" aria-label="Payoff diagram. Click to change strategy.">
           <span class="tl mono" id="payLabel">Payoff: long call</span>
           <svg class="payoff" viewBox="0 0 200 160" id="payoff"></svg>
           <span class="hint mono">Click: next strategy</span>
+        </div>
+        <div class="tile t-orange" id="tDelta" tabindex="0" aria-label="Delta gauge. Move across the tile to change the stock price.">
+          <span class="tl mono">Delta</span>
+          <svg class="gauge" viewBox="0 0 200 200" id="gauge"></svg>
+          <span class="ro mono" id="deltaText">Price 100  Delta 0.54</span>
+          <span class="hint mono">Move: change price</span>
         </div>
         <div class="tile t-teal fee" id="tVol">
           <span class="tl mono">Course fee</span>
@@ -102,7 +103,7 @@
               <span class="cq-stub-t mono">Counterfoil</span>
               <span class="cq-stub-l mono">To</span><span class="cq-stub-v">Winners</span>
               <span class="cq-stub-l mono">For</span><span class="cq-stub-v">Hackathon</span>
-              <span class="cq-stub-l mono">Amount</span><span class="cq-stub-v pix">₹1L+</span>
+              <span class="cq-stub-l mono">Worth</span><span class="cq-stub-v pix">₹1L</span>
             </div>
             <div class="cq-body">
               <div class="cq-top">
@@ -110,10 +111,16 @@
                 <span class="cq-date mono"><i>Date</i><b>After Day 14</b></span>
               </div>
               <div class="cq-line mono"><i>Pay</i><b class="cq-hand">Introductory Options Hackathon winners</b></div>
-              <div class="cq-line mono"><i>Rupees</i><b class="cq-hand">One lakh and more</b></div>
+              <div class="cq-line mono"><i>For</i><b class="cq-hand">Prizes worth one lakh rupees</b></div>
               <div class="cq-mid">
-                <span class="cq-amt pix">₹1,00,000+</span>
-                <span class="cq-sign"><b>FEC</b><small class="mono">Authorised signatory</small></span>
+                <span class="cq-amt pix">₹1,00,000</span>
+                <svg class="cq-seal" viewBox="0 0 120 120" aria-label="Finance and Economics Club seal">
+                  <defs><path id="sealRing" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+                  <circle cx="60" cy="60" r="56" class="s-o"/><circle cx="60" cy="60" r="34" class="s-i"/>
+                  <text class="s-t"><textPath href="#sealRing" startOffset="0">FINANCE AND ECONOMICS CLUB ✦ IIT GUWAHATI ✦</textPath></text>
+                  <text x="60" y="58" class="s-c" text-anchor="middle">FEC</text>
+                  <text x="60" y="74" class="s-s" text-anchor="middle">2026</text>
+                </svg>
               </div>
               <div class="cq-micr pix">⑈ 000014 ⑈ 2026 ⑆ INTRO ⑆ OPTIONS ⑈</div>
             </div>
