@@ -84,7 +84,7 @@
   }
 
   /* ---------- schedule ---------- */
-  const count = (d, k) => d.tasks.reduce((a, t) => a + t.links.filter((l) => l.kind === k).length, 0);
+  const count = (d, k) => d.tasks.filter((t) => !t.optional).reduce((a, t) => a + t.links.filter((l) => l.kind === k).length, 0);
   const drawWeeks = () => { $("#weeks").innerHTML = C.weeks.map((w) => `
     <div class="week">
       <div class="week-label"><b>${esc(w.label.toUpperCase())}</b><span>${esc(w.title)}</span><em>${esc(w.blurb)}</em></div>
@@ -119,7 +119,7 @@
       ${d.note ? `<p class="p-note">${esc(d.note)}</p>` : ""}
       ${d.tasks.map((t, i) => `
         <div class="task">
-          <h4><span>${pad(i + 1)}</span>${esc(t.title)}</h4>
+          <h4><span>${pad(i + 1)}</span>${esc(t.title)}${t.optional ? `<em class="t-opt">Optional</em>` : ""}</h4>
           ${t.links.map((l) => {
             const u = safeUrl(l.url);
             const inner = `<span class="ri ${l.kind}">${icon(kindIcon[l.kind])}</span><span>${esc(l.label)}</span><span class="rk">${u ? kindLabel[l.kind] : "Coming soon"}</span>`;

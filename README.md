@@ -9,6 +9,7 @@ All course content is in `js/data.js`:
 - `startDate`: when Day 1 opens (IST). Day N opens N-1 days later at the same time.
 - `releaseLabel`, `whatsapp`, `registration`: release time text, mentor group link, register button (leave "" to hide).
 - `days[]`: titles, topics and links. A link left as "" shows "Coming soon".
+- `optional: true` on a topic marks it "Optional" and leaves it out of the counts on the day card.
 - Checkpoint notebook, submission and quiz links are marked TODO.
 
 ## Preview

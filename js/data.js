@@ -4,6 +4,7 @@
    startDate     : when Day 1 unlocks. Day N unlocks (N-1) days later, same time.
    Preview       : on your own copy, set startDate to an earlier date. Do not publish that.
    Resource kinds: "read" | "video" | "notebook" | "form" | "quiz"
+   optional: true on a topic marks it "Optional" and leaves it out of the counts on the day card.
    A link set to "" shows as "drops soon" instead of a broken link.
    ========================================================================== */
 
@@ -97,7 +98,11 @@ window.COURSE = {
           { kind: "read",  label: "Black-Scholes model - Investopedia", url: "https://www.investopedia.com/terms/b/blackscholes.asp" },
           { kind: "video", label: "Black-Scholes explained", url: "https://www.youtube.com/watch?v=pr-u4LCFYEY" } ] },
         { title: "Summary of option pricing", links: [
-          { kind: "read",  label: "Option pricing models - CFI", url: "https://corporatefinanceinstitute.com/resources/derivatives/option-pricing-models/" } ] }
+          { kind: "read",  label: "Option pricing models - CFI", url: "https://corporatefinanceinstitute.com/resources/derivatives/option-pricing-models/" } ] },
+        { title: "More on the Black-Scholes-Merton model", optional: true, links: [
+          { kind: "read",  label: "An Intuitive Explanation of Black-Scholes - Gregory Gundersen", url: "https://gregorygundersen.com/blog/2024/09/28/black-scholes/" },
+          { kind: "read",  label: "The Black-Scholes Model, course notes (PDF) - Martin Haugh, Columbia", url: "https://www.columbia.edu/~mh2078/FoundationsFE/BlackScholes.pdf" },
+          { kind: "video", label: "How to Derive the Black-Scholes Equation - Roman Paolucci", url: "https://www.youtube.com/watch?v=iMSUU_emIDQ" } ] }
       ]
     },
     {
