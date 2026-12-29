@@ -110,10 +110,10 @@ window.COURSE = {
       note: "No new reading today. Revisit Days 1-6, then attempt the notebook and quiz.",
       tasks: [
         { title: "Assignment 01", links: [
-          { kind: "notebook", label: "Python notebook (Colab)", url: "" },   // TODO
-          { kind: "form",     label: "Submission form", url: "" } ] },       // TODO
+          { kind: "notebook", label: "Python notebook (Colab)", url: "https://colab.research.google.com/drive/1ln6ZbKtR2zufqEPxUDGGCIYmUtL-XfLy?usp=sharing" },
+          { kind: "form",     label: "Submission form", url: "https://docs.google.com/forms/d/e/1FAIpQLSf-tgjNdk5NNFERTuFpnJkao4vGwyrBd5ofSH13RAoLojNlsg/viewform?usp=publish-editor" } ] },
         { title: "Quiz 01", links: [
-          { kind: "quiz", label: "Quiz link", url: "" } ] }                  // TODO
+          { kind: "quiz", label: "Quiz link", url: "https://docs.google.com/forms/d/e/1FAIpQLSd_IH75b4hXnjz1CiqoMnp7ypUQ8vkOF0WGutCuln0PA1EgSw/viewform?usp=publish-editor" } ] }
       ]
     },
     {
